@@ -25,26 +25,9 @@ ResistorCalc adalah media pembelajaran elektronika berbasis web yang membantu ma
 
 ## 📸 Preview Website
 
-<p align="center">
-  <strong>📷 Preview belum tersedia</strong><br />
-  <sub>Screenshot asli akan ditampilkan setelah file gambar yang valid ditambahkan.</sub>
-</p>
+![Tampilan antarmuka ResistorCalc yang menampilkan kalkulator kode warna resistor](screenshots/resistorcalc-preview.png)
 
-> **Status screenshot:** file `screenshots/resistorcalc-preview.png` sudah ada di repository, tetapi saat audit masih berukuran **0 byte** sehingga bukan gambar valid dan belum dapat dirender oleh GitHub. Karena itu, gambar tidak ditampilkan di sini agar tidak muncul sebagai gambar rusak.
->
-> **Cara menambahkan screenshot asli:**
->
-> 1. Buka [demo website](https://akmalfathpro.github.io/resistorcalc/) dan ambil tangkapan layar halaman utama, termasuk kalkulator dan hasil perhitungan.
-> 2. Simpan gambar sebagai `screenshots/resistorcalc-preview.png` (format PNG).
-> 3. Ganti blok preview di atas dengan sintaks berikut:
->
->    ```markdown
->    ![Tampilan antarmuka ResistorCalc](screenshots/resistorcalc-preview.png)
->    ```
->
-> 4. Commit dan push perubahan agar gambar tampil di GitHub.
->
-> Selama screenshot belum tersedia, gunakan [demo website](https://akmalfathpro.github.io/resistorcalc/) untuk melihat tampilan langsung.
+*Tampilan antarmuka ResistorCalc yang menampilkan kalkulator kode warna resistor.*
 
 ## 🚀 Demo Website
 
@@ -91,7 +74,7 @@ resistorcalc/
 └── .gitattributes                 # Pengaturan normalisasi teks Git
 ```
 
-> Folder `screenshots/` disediakan untuk menyimpan screenshot. Folder `.git/` tidak ditampilkan karena hanya berisi metadata repository.
+> Folder `screenshots/` berisi gambar pratinjau yang digunakan di README. Folder `.git/` tidak ditampilkan karena hanya berisi metadata repository.
 
 ## 💻 Cara Menjalankan
 
