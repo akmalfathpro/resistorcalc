@@ -365,6 +365,10 @@ const dom = {
   bandSummaryLabel: document.getElementById('bandSummaryLabel'),
   bandControls: document.getElementById('bandControls'),
   validityBadge: document.getElementById('validityBadge'),
+  validityIcon: document.getElementById('validityIcon'),
+  validityLabel: document.getElementById('validityLabel'),
+  menuToggle: document.getElementById('menuToggle'),
+  mobileNav: document.getElementById('mobileNav'),
   previewSubtitle: document.getElementById('previewSubtitle'),
   previewBadge: document.getElementById('previewBadge'),
   resistorPreview: document.getElementById('resistorPreview'),
@@ -760,6 +764,8 @@ function renderApp({ rebuildControls = false } = {}) {
   ));
 
   dom.validityBadge.classList.toggle('is-invalid', !isValid);
+  if (dom.validityLabel) dom.validityLabel.textContent = isValid ? 'Valid' : 'Tidak valid';
+  if (dom.validityIcon) dom.validityIcon.setAttribute('href', isValid ? '#icon-check' : '#icon-info');
 
   const result = isValid
     ? calculateResult(definitions, values)
@@ -774,6 +780,18 @@ function renderApp({ rebuildControls = false } = {}) {
     renderSteps(result, definitions);
     resetCopyFeedback();
     saveState();
+  } else {
+    dom.resistanceValue.textContent = '—';
+    dom.resistanceExact.textContent = 'Periksa pilihan warna gelang.';
+    dom.toleranceValue.textContent = '—';
+    dom.minValue.textContent = '—';
+    dom.maxValue.textContent = '—';
+    dom.tcrValue.textContent = '—';
+    dom.tcrCard.hidden = true;
+    dom.resistorPreview.textContent = 'Kombinasi warna tidak valid. Periksa kembali pilihan gelang.';
+    dom.bandLegend.replaceChildren();
+    dom.calculationSteps.textContent = 'Perhitungan tidak dapat ditampilkan sebelum semua warna gelang valid.';
+    resetCopyFeedback();
   }
 }
 
@@ -873,6 +891,44 @@ function fallbackCopy(text) {
 /* ---------- 9. Event interaksi ---------- */
 
 function bindEvents() {
+  // Navigasi smartphone
+  const closeMobileNav = () => {
+    if (!dom.menuToggle || !dom.mobileNav) return;
+    dom.mobileNav.hidden = true;
+    dom.menuToggle.classList.remove('is-active');
+    dom.menuToggle.setAttribute('aria-expanded', 'false');
+    dom.menuToggle.setAttribute('aria-label', 'Buka menu navigasi');
+  };
+
+  if (dom.menuToggle && dom.mobileNav) {
+    dom.menuToggle.addEventListener('click', () => {
+      const shouldOpen = dom.mobileNav.hidden;
+      dom.mobileNav.hidden = !shouldOpen;
+      dom.menuToggle.classList.toggle('is-active', shouldOpen);
+      dom.menuToggle.setAttribute('aria-expanded', String(shouldOpen));
+      dom.menuToggle.setAttribute('aria-label', shouldOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    });
+
+    dom.mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMobileNav();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!dom.mobileNav.hidden && !event.target.closest('.site-header')) closeMobileNav();
+    });
+
+    const desktopQuery = window.matchMedia('(min-width: 761px)');
+    const handleDesktopResize = (event) => {
+      if (event.matches) closeMobileNav();
+    };
+    if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', handleDesktopResize);
+    else desktopQuery.addListener(handleDesktopResize);
+  }
+
   // Ganti jumlah gelang
   dom.bandSwitcher.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-count]');

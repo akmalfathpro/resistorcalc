@@ -17,8 +17,8 @@
 
   --ink: #252b25;
   --ink-soft: #4b534a;
-  --muted: #747b70;
-  --muted-2: #92988f;
+  --muted: #5f665c;
+  --muted-2: #666d63;
 
   --sage-50: #eef2ec;
   --sage-100: #dfe7db;
@@ -257,6 +257,46 @@ img {
 
 .header-cta {
   flex: 0 0 auto;
+}
+
+ .menu-toggle,
+.mobile-nav {
+  display: none;
+}
+
+.menu-toggle {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.78);
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 17px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink-soft);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.menu-toggle.is-active span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.is-active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-active span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* ---------- 3. Hero ---------- */
@@ -756,6 +796,12 @@ img {
 .validity-badge .icon {
   width: 12px;
   height: 12px;
+}
+
+.validity-badge.is-invalid {
+  border-color: #e3c2bc;
+  background: #fbf1ef;
+  color: var(--danger);
 }
 
 .band-controls {
@@ -1877,7 +1923,7 @@ img {
   }
 
   .band-controls {
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .validation-note {
@@ -1927,6 +1973,39 @@ img {
 
   .main-nav {
     display: none;
+  }
+
+  .header-inner {
+    gap: 12px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .mobile-nav {
+    display: block;
+    padding: 4px max(16px, calc((100% - var(--container)) / 2)) 12px;
+    border-top: 1px solid rgba(216, 208, 192, 0.62);
+    background: rgba(246, 243, 237, 0.97);
+  }
+
+  .mobile-nav[hidden] {
+    display: none !important;
+  }
+
+  .mobile-nav a {
+    display: block;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .mobile-nav a:last-child {
+    border-bottom: 0;
   }
 
   .header-cta {
@@ -2054,9 +2133,7 @@ img {
   }
 
   .header-cta {
-    min-height: 35px;
-    padding: 0 11px;
-    font-size: 11px;
+    display: none;
   }
 
   .hero {

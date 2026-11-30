@@ -76,7 +76,19 @@
         Mulai menghitung
         <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
       </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button"
+        aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi smartphone" hidden>
+      <a href="#beranda">Beranda</a>
+      <a href="#kalkulator">Kalkulator</a>
+      <a href="#panduan">Panduan warna</a>
+      <a href="#cara-kerja">Cara kerja</a>
+    </nav>
   </header>
 
   <main>
@@ -199,9 +211,9 @@
                   <h4>Pilih warna gelang</h4>
                   <p>Klik kolom warna untuk mengubah nilainya.</p>
                 </div>
-                <span class="validity-badge" id="validityBadge">
-                  <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
-                  Valid
+                <span class="validity-badge" id="validityBadge" role="status" aria-live="polite">
+                  <svg class="icon" aria-hidden="true"><use id="validityIcon" href="#icon-check"></use></svg>
+                  <span id="validityLabel">Valid</span>
                 </span>
               </div>
 
