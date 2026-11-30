@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ResistorCalc adalah kalkulator kode warna resistor interaktif untuk resistor 4, 5, dan 6 gelang. Hitung nilai resistansi, toleransi, serta rentang minimum dan maksimum secara otomatis." />
+  <meta name="theme-color" content="#f6f3ed" />
+  <title>ResistorCalc — Kalkulator Kode Warna Resistor</title>
+
+  <!-- Font Inter dengan fallback font sistem -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+
+  <!-- Favicon sederhana berupa resistor mini -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b705b'/%3E%3Cpath d='M7 32h11M46 32h11' stroke='%23f6f3ed' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='17' y='20' width='30' height='24' rx='9' fill='%23e9e1d1'/%3E%3Crect x='24' y='20' width='4' height='24' fill='%237a4b2a'/%3E%3Crect x='32' y='20' width='4' height='24' fill='%231b1b19'/%3E%3Crect x='40' y='20' width='4' height='24' fill='%23c9a227'/%3E%3C/svg%3E" />
+</head>
+
+<body>
+  <a class="skip-link" href="#kalkulator">Lewati ke kalkulator</a>
+
+  <!-- Kumpulan ikon SVG agar tidak membutuhkan library eksternal -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7" />
+      <path d="M12 10.8v5.4M12 7.6v.1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8.5" y="8.5" width="10.5" height="10.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7" />
+      <path d="M15.5 8.5V6.2c0-1-.8-1.7-1.7-1.7H6.2c-1 0-1.7.8-1.7 1.7v7.6c0 1 .8 1.7 1.7 1.7h2.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+    </symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24">
+      <path d="M4.7 9.3A8 8 0 1 1 4.2 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+      <path d="M4.6 4.8v4.7H9.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m7 9.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 3.5c.6 4.8 3.7 7.9 8.5 8.5-4.8.6-7.9 3.7-8.5 8.5-.6-4.8-3.7-7.9-8.5-8.5 4.8-.6 7.9-3.7 8.5-8.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+    </symbol>
+  </svg>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#beranda" aria-label="ResistorCalc — kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M2.5 16h7M22.5 16h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <rect x="8.5" y="10" width="15" height="12" rx="4.5" fill="#EEE5D4" />
+            <rect x="12" y="10" width="2.6" height="12" fill="#7A4B2A" />
+            <rect x="16" y="10" width="2.6" height="12" fill="#1B1B19" />
+            <rect x="20" y="10" width="2.6" height="12" fill="#C9A227" />
+          </svg>
+        </span>
+        <span class="brand-text">Resistor<span>Calc</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#kalkulator">Kalkulator</a>
+        <a href="#panduan">Panduan warna</a>
+        <a href="#cara-kerja">Cara kerja</a>
+      </nav>
+
+      <a class="button button-primary button-small header-cta" href="#kalkulator">
+        Mulai menghitung
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="beranda" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Media pembelajaran elektronika</p>
+          <h1 class="hero-title" id="hero-title">
+            Kalkulator Kode Warna
+            <span class="title-accent">Resistor</span>
+          </h1>
+          <p class="hero-description">
+            Baca nilai resistor tanpa menebak. Pilih warna setiap gelang, lalu dapatkan
+            resistansi, toleransi, dan rentang nilainya secara instan.
+          </p>
+
+          <ul class="hero-points" role="list">
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>4, 5 &amp; 6 gelang</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Hasil otomatis</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Panduan lengkap</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-head">
+              <span class="mini-label"><span class="live-dot"></span>Contoh resistor</span>
+              <span class="soft-tag">4 gelang</span>
+            </div>
+
+            <div class="hero-resistor" aria-hidden="true">
+              <svg viewBox="0 0 420 170" role="presentation">
+                <defs>
+                  <linearGradient id="hero-body" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#F3EBDC" />
+                    <stop offset="0.55" stop-color="#E9DECA" />
+                    <stop offset="1" stop-color="#DCCDB4" />
+                  </linearGradient>
+                  <linearGradient id="hero-lead" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#C9C9C3" />
+                    <stop offset="0.5" stop-color="#92958E" />
+                    <stop offset="1" stop-color="#B9BBB4" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="210" cy="137" rx="150" ry="11" fill="#D9D2C4" opacity="0.42" />
+                <path d="M25 84h74M321 84h74" stroke="url(#hero-lead)" stroke-width="7" stroke-linecap="round" />
+                <rect x="96" y="35" width="228" height="98" rx="31" fill="url(#hero-body)" stroke="#CFC2AD" stroke-width="1.5" />
+                <path d="M110 46c25-7 175-8 199 0" stroke="#FFFDF8" stroke-width="4" stroke-linecap="round" opacity="0.72" />
+                <rect x="124" y="37" width="17" height="94" fill="#7A4B2A" />
+                <rect x="153" y="37" width="17" height="94" fill="#1B1B19" />
+                <rect x="182" y="37" width="17" height="94" fill="#C1473A" />
+                <rect x="277" y="37" width="17" height="94" fill="#C9A227" />
+              </svg>
+            </div>
+
+            <div class="hero-readout">
+              <div>
+                <span class="readout-label">Nilai resistansi</span>
+                <strong class="readout-value">1 kΩ</strong>
+              </div>
+              <div class="readout-tolerance">
+                <span class="readout-label">Toleransi</span>
+                <strong>±5%</strong>
+              </div>
+            </div>
+
+            <div class="hero-card-foot">
+              <span class="band-dot" style="--dot: #7A4B2A"></span>Cokelat
+              <span class="foot-separator">·</span>
+              <span class="band-dot" style="--dot: #1B1B19"></span>Hitam
+              <span class="foot-separator">·</span>
+              <span class="band-dot" style="--dot: #C1473A"></span>Merah
+              <span class="foot-separator">·</span>
+              <span class="band-dot band-dot--metal" style="--dot: #C9A227"></span>Emas
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KALKULATOR ================= -->
+    <section class="section calculator-section" id="kalkulator" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-heading-copy">
+            <p class="eyebrow">Kalkulator</p>
+            <h2 id="calc-title">Susun warna, baca nilainya</h2>
+          </div>
+          <p class="section-description">
+            Pilih jumlah gelang, tentukan warnanya satu per satu, dan lihat perubahan
+            nilai secara langsung. Semua pilihan sudah disesuaikan dengan fungsi tiap gelang.
+          </p>
+        </div>
+
+        <div class="calculator-card">
+          <div class="calc-topbar">
+            <div class="calc-heading">
+              <span class="calc-icon" aria-hidden="true">
+                <svg class="icon"><use href="#icon-spark"></use></svg>
+              </span>
+              <div>
+                <h3>Kalkulator resistor</h3>
+                <p id="bandSummaryLabel">4 gelang · 2 digit signifikan</p>
+              </div>
+            </div>
+
+            <div class="band-switch" id="bandSwitcher" role="group" aria-label="Jumlah gelang resistor">
+              <button class="band-switch-button is-active" type="button" data-count="4" aria-pressed="true">4 gelang</button>
+              <button class="band-switch-button" type="button" data-count="5" aria-pressed="false">5 gelang</button>
+              <button class="band-switch-button" type="button" data-count="6" aria-pressed="false">6 gelang</button>
+            </div>
+          </div>
+
+          <div class="calc-body">
+            <!-- Panel pengaturan warna -->
+            <div class="controls-panel">
+              <div class="panel-heading">
+                <div>
+                  <h4>Pilih warna gelang</h4>
+                  <p>Klik kolom warna untuk mengubah nilainya.</p>
+                </div>
+                <span class="validity-badge" id="validityBadge">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+                  Valid
+                </span>
+              </div>
+
+              <!-- Kontrol gelang dibuat oleh JavaScript -->
+              <div class="band-controls" id="bandControls"></div>
+
+              <p class="validation-note">
+                <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+                <span>Hanya warna yang sesuai fungsi gelang yang ditampilkan. Emas dan perak tidak dapat dipakai sebagai digit angka.</span>
+              </p>
+
+              <noscript>
+                <p class="noscript-message">Aktifkan JavaScript untuk menggunakan kalkulator ini.</p>
+              </noscript>
+            </div>
+
+            <!-- Panel pratinjau dan hasil -->
+            <div class="preview-panel">
+              <div class="preview-header">
+                <div>
+                  <h4>Pratinjau resistor</h4>
+                  <p id="previewSubtitle">Urutan warna mengikuti pilihanmu</p>
+                </div>
+                <span class="preview-badge" id="previewBadge">4 gelang</span>
+              </div>
+
+              <div class="resistor-stage">
+                <div class="resistor-preview" id="resistorPreview" aria-live="polite"></div>
+                <ol class="band-legend" id="bandLegend" aria-label="Warna gelang sesuai urutan"></ol>
+              </div>
+
+              <div class="result-card">
+                <div class="result-top">
+                  <div class="result-value-block">
+                    <p class="result-label">Nilai resistansi</p>
+                    <p class="result-value" id="resistanceValue">1 kΩ</p>
+                    <p class="result-exact" id="resistanceExact">= 1.000 Ω</p>
+                  </div>
+                  <div class="tolerance-badge">
+                    <span>Toleransi</span>
+                    <strong id="toleranceValue">±5%</strong>
+                  </div>
+                </div>
+
+                <div class="range-grid">
+                  <div class="range-item">
+                    <span class="range-label">Nilai minimum</span>
+                    <strong id="minValue">950 Ω</strong>
+                  </div>
+                  <div class="range-item">
+                    <span class="range-label">Nilai maksimum</span>
+                    <strong id="maxValue">1,05 kΩ</strong>
+                  </div>
+                  <div class="range-item range-item--tcr" id="tcrCard" hidden>
+                    <span class="range-label">Koefisien suhu</span>
+                    <strong id="tcrValue">100 ppm/°C</strong>
+                  </div>
+                </div>
+
+                <div class="result-actions">
+                  <button class="button button-primary" type="button" id="copyButton">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                    <span id="copyLabel">Salin hasil</span>
+                  </button>
+                  <button class="button button-secondary" type="button" id="resetButton">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-reset"></use></svg>
+                    Reset
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Penjelasan langkah perhitungan -->
+          <div class="explanation-panel">
+            <div class="explanation-intro">
+              <p class="eyebrow">Rincian</p>
+              <h3 id="steps-title">Langkah perhitungan</h3>
+              <p>Ikuti urutan gelang dari kiri ke kanan untuk memahami bagaimana nilai akhir diperoleh.</p>
+              <div class="formula-pill">Nilai = digit × pengali</div>
+            </div>
+            <ol class="steps-list" id="calculationSteps" aria-labelledby="steps-title"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PANDUAN WARNA ================= -->
+    <section class="section guide-section" id="panduan" aria-labelledby="guide-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-heading-copy">
+            <p class="eyebrow">Referensi</p>
+            <h2 id="guide-title">Panduan kode warna resistor</h2>
+          </div>
+          <p class="section-description">
+            Tabel lengkap 12 warna standar. Gunakan sebagai referensi cepat saat
+            membaca resistor di rangkaian atau mengerjakan praktikum.
+          </p>
+        </div>
+
+        <div class="guide-layout">
+          <div class="guide-card">
+            <div class="guide-card-head">
+              <div>
+                <h3>Tabel kode warna</h3>
+                <p>Berlaku untuk resistor 4, 5, dan 6 gelang.</p>
+              </div>
+              <span class="soft-tag">Standar IEC 60062</span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="color-table">
+                <caption class="sr-only">
+                  Tabel nilai warna resistor: angka, pengali, toleransi, dan koefisien suhu.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Warna</th>
+                    <th scope="col">Angka</th>
+                    <th scope="col">Pengali</th>
+                    <th scope="col">Toleransi</th>
+                    <th scope="col">TCR</th>
+                  </tr>
+                </thead>
+                <!-- Baris tabel diisi oleh JavaScript dari sumber data yang sama -->
+                <tbody id="colorGuideBody"></tbody>
+              </table>
+            </div>
+
+            <p class="guide-footnote">
+              <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+              Emas dan perak hanya berfungsi sebagai pengali atau toleransi. TCR
+              (temperature coefficient of resistance) hanya ada pada resistor 6 gelang.
+            </p>
+          </div>
+
+          <aside class="tips-card" aria-labelledby="tips-title">
+            <div class="tips-ornament" aria-hidden="true">
+              <span style="--band: #7A4B2A"></span>
+              <span style="--band: #1B1B19"></span>
+              <span style="--band: #C1473A"></span>
+              <span style="--band: #C9A227"></span>
+            </div>
+            <p class="tips-eyebrow">Tips praktis</p>
+            <h3 id="tips-title">Cara cepat membacanya</h3>
+            <ol class="tip-list">
+              <li>
+                <span>01</span>
+                <p>Mulai dari gelang yang paling dekat dengan ujung resistor. Gelang toleransi biasanya berjarak lebih jauh.</p>
+              </li>
+              <li>
+                <span>02</span>
+                <p>Dua atau tiga gelang pertama adalah digit angka. Gelang berikutnya adalah pengali.</p>
+              </li>
+              <li>
+                <span>03</span>
+                <p>Gelang terakhir sebelum celah menunjukkan toleransi. Pada resistor 6 gelang, gelang terakhir adalah TCR.</p>
+              </li>
+            </ol>
+            <div class="tips-callout">
+              <svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>
+              <p>Contoh: cokelat–hitam–merah–emas berarti 10 × 100 = 1.000 Ω atau 1 kΩ, dengan toleransi ±5%.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARA KERJA ================= -->
+    <section class="section how-section" id="cara-kerja" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-heading-copy">
+            <p class="eyebrow">Alur singkat</p>
+            <h2 id="how-title">Dari warna ke nilai dalam tiga langkah</h2>
+          </div>
+          <p class="section-description">
+            Kalkulator ini mengikuti urutan pembacaan resistor standar, sehingga
+            hasilnya bisa langsung kamu gunakan sebagai pembanding.
+          </p>
+        </div>
+
+        <div class="how-grid">
+          <article class="how-card">
+            <span class="how-number">01</span>
+            <div class="how-card-body">
+              <h3>Pilih jumlah gelang</h3>
+              <p>Resistor 4 gelang memakai dua digit signifikan. Resistor 5 dan 6 gelang memakai tiga digit untuk presisi lebih tinggi.</p>
+            </div>
+            <div class="how-visual how-visual--count" aria-hidden="true">
+              <span>4</span><span>5</span><span>6</span>
+            </div>
+          </article>
+
+          <article class="how-card">
+            <span class="how-number">02</span>
+            <div class="how-card-body">
+              <h3>Tentukan setiap warna</h3>
+              <p>Warna digit, pengali, dan toleransi memiliki daftar pilihan berbeda. Kalkulator otomatis menyaring pilihan yang tidak valid.</p>
+            </div>
+            <div class="how-visual how-visual--bands" aria-hidden="true">
+              <span style="--band: #7A4B2A"></span>
+              <span style="--band: #1B1B19"></span>
+              <span style="--band: #C1473A"></span>
+              <span style="--band: #C9A227"></span>
+            </div>
+          </article>
+
+          <article class="how-card">
+            <span class="how-number">03</span>
+            <div class="how-card-body">
+              <h3>Baca nilai dan rentangnya</h3>
+              <p>Nilai utama dikalikan toleransi untuk mendapatkan batas minimum dan maksimum. Salin hasilnya untuk catatan praktikum.</p>
+            </div>
+            <div class="how-visual how-visual--range" aria-hidden="true">
+              <span class="range-bar"></span>
+              <span class="range-marker range-marker--min"></span>
+              <span class="range-marker range-marker--max"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#beranda" aria-label="ResistorCalc — kembali ke beranda">
+          <span class="brand-mark brand-mark--small" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M2.5 16h7M22.5 16h7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <rect x="8.5" y="10" width="15" height="12" rx="4.5" fill="#EEE5D4" />
+              <rect x="12" y="10" width="2.6" height="12" fill="#7A4B2A" />
+              <rect x="16" y="10" width="2.6" height="12" fill="#1B1B19" />
+              <rect x="20" y="10" width="2.6" height="12" fill="#C9A227" />
+            </svg>
+          </span>
+          <span class="brand-text">Resistor<span>Calc</span></span>
+        </a>
+        <p>Media belajar kode warna resistor yang sederhana, akurat, dan mudah dipahami.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <a href="#kalkulator">Kalkulator</a>
+        <a href="#panduan">Panduan warna</a>
+        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#beranda">Kembali ke atas</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 ResistorCalc. Dibuat untuk pembelajaran elektronika.</p>
+      <p>Referensi kode warna: IEC 60062</p>
+    </div>
+  </footer>
+
+  <!-- Notifikasi kecil untuk tombol salin dan reset -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
