@@ -3,9 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="ResistorCalc adalah kalkulator kode warna resistor interaktif untuk resistor 4, 5, dan 6 gelang. Hitung nilai resistansi, toleransi, serta rentang minimum dan maksimum secara otomatis." />
+  <meta name="description" content="Kalkulator kode warna resistor online untuk resistor 4, 5, dan 6 gelang. Hitung nilai resistansi, toleransi, serta rentang minimum dan maksimum secara otomatis." />
   <meta name="theme-color" content="#f6f3ed" />
-  <title>ResistorCalc — Kalkulator Kode Warna Resistor</title>
+  <meta name="author" content="akmalfathpro" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <title>Kalkulator Kode Warna Resistor 4, 5 &amp; 6 Gelang — ResistorCalc</title>
+
+  <!-- Verifikasi Google Search Console (metode "Tag HTML"):
+       tempel tag <meta name="google-site-verification" content="..." /> dari Google tepat di baris ini. -->
+
+  <!-- Alamat utama website (GitHub Pages) -->
+  <link rel="canonical" href="https://akmalfathpro.github.io/resistorcalc/" />
+
+  <!-- Open Graph: tampilan saat tautan dibagikan -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ResistorCalc" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="Kalkulator Kode Warna Resistor 4, 5 &amp; 6 Gelang" />
+  <meta property="og:description" content="Pilih warna setiap gelang dan dapatkan nilai resistansi, toleransi, serta rentangnya secara instan. Dilengkapi panduan 12 warna resistor." />
+  <meta property="og:url" content="https://akmalfathpro.github.io/resistorcalc/" />
+  <meta property="og:image" content="https://akmalfathpro.github.io/resistorcalc/screenshots/resistorcalc-preview.png" />
+  <meta property="og:image:width" content="1901" />
+  <meta property="og:image:height" content="867" />
+  <meta property="og:image:alt" content="Tampilan antarmuka ResistorCalc dengan kalkulator kode warna resistor dan panduan warna" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kalkulator Kode Warna Resistor 4, 5 &amp; 6 Gelang" />
+  <meta name="twitter:description" content="Pilih warna setiap gelang dan dapatkan nilai resistansi, toleransi, serta rentangnya secara instan. Dilengkapi panduan 12 warna resistor." />
+  <meta name="twitter:image" content="https://akmalfathpro.github.io/resistorcalc/screenshots/resistorcalc-preview.png" />
+  <meta name="twitter:image:alt" content="Tampilan antarmuka ResistorCalc dengan kalkulator kode warna resistor dan panduan warna" />
 
   <!-- Font Inter dengan fallback font sistem -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,7 +43,39 @@
   <script src="script.js" defer></script>
 
   <!-- Favicon sederhana berupa resistor mini -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b705b'/%3E%3Cpath d='M7 32h11M46 32h11' stroke='%23f6f3ed' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='17' y='20' width='30' height='24' rx='9' fill='%23e9e1d1'/%3E%3Crect x='24' y='20' width='4' height='24' fill='%237a4b2a'/%3E%3Crect x='32' y='20' width='4' height='24' fill='%231b1b19'/%3E%3Crect x='40' y='20' width='4' height='24' fill='%23c9a227'/%3E%3C/svg%3E" />
+
+  <!-- Data terstruktur agar mesin pencari memahami isi halaman -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ResistorCalc",
+    "alternateName": "Kalkulator Kode Warna Resistor",
+    "url": "https://akmalfathpro.github.io/resistorcalc/",
+    "description": "Kalkulator kode warna resistor online untuk resistor 4, 5, dan 6 gelang. Menghitung nilai resistansi, toleransi, serta rentang minimum dan maksimum secara otomatis.",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Kalkulator elektronika",
+    "operatingSystem": "Any",
+    "browserRequirements": "Membutuhkan JavaScript",
+    "inLanguage": "id",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "IDR"
+    },
+    "featureList": [
+      "Kalkulator resistor 4 gelang",
+      "Kalkulator resistor 5 gelang",
+      "Kalkulator resistor 6 gelang",
+      "Perhitungan toleransi dan rentang nilai",
+      "Panduan 12 warna resistor"
+    ],
+    "screenshot": "https://akmalfathpro.github.io/resistorcalc/screenshots/resistorcalc-preview.png"
+  }
+  </script>
 </head>
 
 <body>
@@ -96,7 +155,7 @@
     <section class="hero" id="beranda" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span>Media pembelajaran elektronika</p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Media pembelajaran elektronika</p>
           <h1 class="hero-title" id="hero-title">
             Kalkulator Kode Warna
             <span class="title-accent">Resistor</span>
@@ -116,7 +175,7 @@
         <div class="hero-visual">
           <div class="hero-card">
             <div class="hero-card-head">
-              <span class="mini-label"><span class="live-dot"></span>Contoh resistor</span>
+              <span class="mini-label"><span class="live-dot" aria-hidden="true"></span>Contoh resistor</span>
               <span class="soft-tag">4 gelang</span>
             </div>
 
@@ -157,13 +216,13 @@
             </div>
 
             <div class="hero-card-foot">
-              <span class="band-dot" style="--dot: #7A4B2A"></span>Cokelat
-              <span class="foot-separator">·</span>
-              <span class="band-dot" style="--dot: #1B1B19"></span>Hitam
-              <span class="foot-separator">·</span>
-              <span class="band-dot" style="--dot: #C1473A"></span>Merah
-              <span class="foot-separator">·</span>
-              <span class="band-dot band-dot--metal" style="--dot: #C9A227"></span>Emas
+              <span class="band-dot" style="--dot: #7A4B2A" aria-hidden="true"></span>Cokelat
+              <span class="foot-separator" aria-hidden="true">·</span>
+              <span class="band-dot" style="--dot: #1B1B19" aria-hidden="true"></span>Hitam
+              <span class="foot-separator" aria-hidden="true">·</span>
+              <span class="band-dot" style="--dot: #C1473A" aria-hidden="true"></span>Merah
+              <span class="foot-separator" aria-hidden="true">·</span>
+              <span class="band-dot band-dot--metal" style="--dot: #C9A227" aria-hidden="true"></span>Emas
             </div>
           </div>
         </div>

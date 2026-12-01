@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akmalfathpro.github.io/resistorcalc/sitemap.xml
